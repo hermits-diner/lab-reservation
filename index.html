@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>배정미래고 실습실 예약</title>
-<meta name="description" content="배정미래고 선생님들이 함께 쓰는 실습실 예약표예요. 날짜를 고르고 빈칸을 눌러 예약해요.">
+<title>배정미래고 특별실 예약</title>
+<meta name="description" content="배정미래고 선생님들이 함께 쓰는 특별실 예약표예요. 날짜를 고르고 빈칸을 눌러 예약해요.">
 <style>
   :root {
     --ink: #1d2433;
@@ -172,7 +172,7 @@
 
 <header>
   <div class="head-row">
-    <h1>배정미래고 실습실 예약</h1>
+    <h1>배정미래고 특별실 예약</h1>
     <div class="date-bar">
       <button type="button" id="prevDay" aria-label="전날">전날</button>
       <input type="date" id="datePick" aria-label="예약 날짜">
@@ -191,7 +191,7 @@
   <div class="table-wrap">
     <table>
       <thead>
-        <tr id="headRow"><th scope="col">실습실</th></tr>
+        <tr id="headRow"><th scope="col">특별실</th></tr>
       </thead>
       <tbody id="grid"></tbody>
     </table>
@@ -227,7 +227,7 @@
     <h2>이 예약을 취소할까요?</h2>
     <p class="sub">취소하면 되돌릴 수 없어요.</p>
     <dl>
-      <dt>실습실</dt><dd id="cLab"></dd>
+      <dt>특별실</dt><dd id="cLab"></dd>
       <dt>날짜</dt><dd id="cDate"></dd>
       <dt>교시</dt><dd id="cPeriod"></dd>
       <dt>교사</dt><dd id="cTeacher"></dd>
@@ -414,7 +414,7 @@ function setDate(iso) {
 async function loadLabs() {
   const { data, error } = await db.from("labs").select("id, name, sort_order").order("sort_order");
   if (error) throw error;
-  if (!data.length) throw new Error("실습실 목록이 비어 있어요.");
+  if (!data.length) throw new Error("특별실 목록이 비어 있어요.");
   labs = data;
 }
 
